@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cargo</title>
+    <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+   <canvas id="canvas"></canvas>
+
+<div id="join-panel">
+    <h2>Join a Room</h2>
+    <input type="text" id="room-id" placeholder="Enter Room ID">
+    <input type="text" id="player-name" placeholder="Enter Your Name">
+    <button id="join-room">Join Room</button>
+</div>
+
+<div id="game-panel" style="display: none;">
+    <canvas id="canvas"></canvas>
+</div>
+
+<style>
+    #join-panel {
+        position: absolute;
+        top: 10%;
+        left: 50%;
+        transform: translate(-50%, -10%);
+        background: rgba(255, 255, 255, 0.9);
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        text-align: center;
+    }
+    #join-panel input {
+        display: block;
+        margin: 10px auto;
+        padding: 10px;
+        width: 80%;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    #join-panel button {
+        padding: 10px 20px;
+        background: #007BFF;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    #join-panel button:hover {
+        background: #0056b3;
+    }
+</style>
+
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="./index.js"></script>
+<script>
+    function showJoinPanel() {
+        document.getElementById('join-panel').style.display = 'block';
+        document.getElementById('game-panel').style.display = 'none';
+    }
+
+    function showGamePanel() {
+        document.getElementById('join-panel').style.display = 'none';
+        document.getElementById('game-panel').style.display = 'block';
+    }
+
+    document.getElementById('join-room').addEventListener('click', () => {
+        const roomId = document.getElementById('room-id').value;
+        const playerName = document.getElementById('player-name').value;
+
+        if (roomId && playerName) {
+            // Switch to game panel
+            showGamePanel();
+
+            // Emit joinRoom event
+            socket.emit('joinRoom', { roomId, playerName });
+        } else {
+            alert('Please enter both Room ID and Your Name.');
+        }
+    });
+
+    // Default to showing the join panel
+    showJoinPanel();
+</script>
+</body>
+</html>
